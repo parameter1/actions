@@ -57,6 +57,7 @@ jobs:
             -e BRAZE_API_KEY=12345678 \
             -e EQUIPMENT_EXPERTS_GRAPHQL_URI=https://www.google.com \
             -e GLOBAL_50_250_DOCS_API_KEY=not-set \
+            -e IDENTITYX_API_TOKEN=not-set \
             -e IDENTITYX_GRAPHQL_URI=https://apis.mindfulcms.com/graphql/idx-compat \
             -e MAILCHIMP_ACCESS_TOKEN=not-set \
             -e MARKO_WEB_DISABLE_STREAMING=true \

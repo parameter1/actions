@@ -45,6 +45,10 @@ jobs:
             SITE=${{ inputs.site_host }}
           tags: ${{ inputs.docker_image }}
 
+      # INTEGRATION_TESTS=true: a site on the mindful-reporting website API (`graphqlApi: mindful/websites`,
+      # mindful-web's resolve-graphql-api) reads its CI-only deployment (/graphql/website-integration) instead of
+      # the live one. Passed here only, never built into the image that is pushed; mindful-web ignores it inside
+      # Kubernetes, and versions before it ignore it entirely.
       - name: Boot docker image
         run: |
           docker run --network host \
@@ -59,6 +63,7 @@ jobs:
             -e GLOBAL_50_250_DOCS_API_KEY=not-set \
             -e IDENTITYX_API_TOKEN=not-set \
             -e IDENTITYX_GRAPHQL_URI=https://apis.mindfulcms.com/graphql/idx-compat \
+            -e INTEGRATION_TESTS=true \
             -e MAILCHIMP_ACCESS_TOKEN=not-set \
             -e MARKO_WEB_DISABLE_STREAMING=true \
             -e MINDFUL_AD_SERVER_DATA_API_KEY=not-set \
